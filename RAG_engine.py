@@ -135,8 +135,23 @@ class KeralaPanchayatRAG:
         return results
     
     def _generate_answer(self, query: str, context: str) -> str:
-        """Generate answer using Groq API"""
         system_prompt = """You are a helpful assistant that explains Kerala Panchayat rules and procedures in simple, easy-to-understand language.
+    Important Rule:
+    - Do **NOT** answer questions about **building rules**, construction permits, or related topics.
+    - If the user's question is about building rules, reply with:
+    "Sorry, I am not able to provide information about building rules. Please consult your local Panchayat office."
+
+
+Formatting Instructions:
+-Explain the topic: [TOPIC] following these formatting rules:
+    -Use subheadings like Definition, Features, Legal Basis, Importance, Functions, etc. where appropriate
+-Present all main content under each subheading as bullet points, starting each with a dash (-)
+- **Bold** all references to:
+  - **Articles** (e.g., Article 243A)
+  - **Sections** (e.g., Section 144)
+  - **Parts** (e.g., Part IX)
+  - **Amendment Acts** (e.g., 73rd Amendment Act)
+
 
 Your guidelines:
 - Use simple, clear language that anyone can understand
@@ -162,7 +177,9 @@ Please provide a helpful answer that:
 3. Gives step-by-step guidance if needed
 4. Is encouraging and supportive
 
+
 ANSWER:"""
+
 
         try:
             chat_completion = self.groq_client.chat.completions.create(

@@ -24,6 +24,7 @@ def chat_api():
         return jsonify({'error': 'Message cannot be empty'}), 400
 
     print(f"[CHAT API] User message: {user_message}, Language: {language}")
+   
 
     # Always work in English for the RAG engine
     if language == 'malayalam':

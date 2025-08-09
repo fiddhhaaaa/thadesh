@@ -245,6 +245,76 @@
     flex-direction: column;
     height: 100%;
 }
+/* Chat Formatting Styles */
+.chat-code {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 8px 0;
+    font-family: 'Monaco', 'Consolas', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+}
+
+.chat-step {
+    display: flex;
+    gap: 8px;
+    margin: 6px 0;
+    align-items: flex-start;
+}
+
+.step-number {
+    color: #3b82f6;
+    font-weight: bold;
+    min-width: 20px;
+}
+
+.chat-list {
+    margin: 8px 0;
+    padding-left: 20px;
+}
+
+.chat-list li {
+    margin: 4px 0;
+    line-height: 1.4;
+}
+
+.chat-heading {
+    color: #111827;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 12px 0 6px 0;
+}
+
+.chat-note {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    border-radius: 6px;
+    padding: 8px;
+    margin: 6px 0;
+    font-size: 13px;
+    color: #0369a1;
+}
+
+.chat-paragraph {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+.chat-list {
+  padding-left: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.chat-bullet {
+  margin-bottom: 0.4rem;
+  list-style: none;
+}
+
+.chat-bullet::before {
+  content: "👉";
+  margin-right: 0.5rem;
+}
 </style>
 {% endblock %}
 
@@ -570,50 +640,194 @@
         sendMessage();
     }
 
-    function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
-        const chatArea = document.getElementById('chatArea');
-        const messageDiv = document.createElement('div');
-        messageDiv.className = 'message';
+// Replace your existing addMessageToChat function with this updated version
+function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
+    const chatArea = document.getElementById('chatArea');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = 'message';
 
-        if (sender === 'assistant') {
-            const sourceRefHtml = sourceRef ? 
-                `<div style="font-size: 11px; color: #9ca3af; margin-top: 8px; font-style: italic;">
-                    <i class="fas fa-book"></i> Source: ${sourceRef}
-                </div>` : '';
-            
-            messageDiv.innerHTML = `
-                <div class="assistant-message">
-                    <div class="profile-icon">T</div>
-                    <div class="message-content">
-                        <p>${message}</p>
-                        ${sourceRefHtml}
-                        <div class="message-time">${timestamp || new Date().toLocaleTimeString()}</div>
-                        <div style="margin-top: 12px; display: flex; gap: 8px; align-items: center;">
-                            <button onclick="rateResponse(this, 'positive')" style="background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px;">
-                                <i class="fas fa-thumbs-up"></i>
-                            </button>
-                            <button onclick="rateResponse(this, 'negative')" style="background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px;">
-                                <i class="fas fa-thumbs-down"></i>
-                            </button>
-                            <span style="font-size: 12px; color: #9ca3af; margin-left: 8px;">Was this helpful?</span>
-                        </div>
+    if (sender === 'assistant') {
+        // Apply dynamic formatting to the assistant message
+        const formattedMessage = formatChatbotResponse(message);
+        
+        const sourceRefHtml = sourceRef ? 
+            `<div style="font-size: 11px; color: #9ca3af; margin-top: 8px; font-style: italic;">
+                <i class="fas fa-book"></i> Source: ${sourceRef}
+            </div>` : '';
+        
+        messageDiv.innerHTML = `
+            <div class="assistant-message">
+                <div class="profile-icon">T</div>
+                <div class="message-content">
+                    <div class="formatted-response">${formattedMessage}</div>
+                    ${sourceRefHtml}
+                    <div class="message-time">${timestamp || new Date().toLocaleTimeString()}</div>
+                    <div style="margin-top: 12px; display: flex; gap: 8px; align-items: center;">
+                        <button onclick="rateResponse(this, 'positive')" style="background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px;">
+                            <i class="fas fa-thumbs-up"></i>
+                        </button>
+                        <button onclick="rateResponse(this, 'negative')" style="background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px;">
+                            <i class="fas fa-thumbs-down"></i>
+                        </button>
+                        <span style="font-size: 12px; color: #9ca3af; margin-left: 8px;">Was this helpful?</span>
                     </div>
                 </div>
-            `;
-        } else {
-            messageDiv.innerHTML = `
-                <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-                    <div class="message-content" style="background: #3b82f6; color: white; max-width: 70%;">
-                        <p>${message}</p>
-                        <div class="message-time" style="color: #bfdbfe;">${new Date().toLocaleTimeString()}</div>
-                    </div>
+            </div>
+        `;
+    } else {
+        messageDiv.innerHTML = `
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+                <div class="message-content" style="background: #3b82f6; color: white; max-width: 70%;">
+                    <p>${message}</p>
+                    <div class="message-time" style="color: #bfdbfe;">${new Date().toLocaleTimeString()}</div>
                 </div>
-            `;
-        }
-
-        chatArea.appendChild(messageDiv);
-        chatArea.scrollTop = chatArea.scrollHeight;
+            </div>
+        `;
     }
+
+    chatArea.appendChild(messageDiv);
+    chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+
+
+
+function formatChatbotResponse(text) {
+    if (!text) return '';
+
+
+    let formatted = text.trim();
+
+
+
+    // ✅ Normalize line endings
+    formatted = formatted.replace(/\r\n|\r/g, '\n');
+
+    // ✅ Join broken lines that are not paragraph breaks
+    formatted = formatted.replace(/([^\n])\n(?!\n)([^\n])/g, (match, p1, p2) => {
+        if (/[.?!]$/.test(p1)) return match;  // semicolon removed
+        return `${p1} ${p2}`;
+    });
+
+
+    // ✅ Fix broken citations like (13 of\n1994)
+    formatted = formatted.replace(/\((\d{1,3} of)\s*\n\s*(\d{4})\)/g, '($1 $2)');
+
+    // Convert lines starting with "-" to <li>
+    formatted = formatted.replace(/^\s*-\s+(.*)/gm, '<li>$1</li>');
+
+
+    // ✅ Remove bad markdown asterisks
+    formatted = formatted.replace(/^\s*\*\s*[^\n]*\n?/gm, '');
+    formatted = formatted.replace(/(^|\s)\*($|\s)/g, ' ');
+    formatted = formatted.replace(/\s?\*+\s?/g, ' ');
+
+    // ✅ Code Blocks
+    formatted = formatted.replace(/```([\s\S]*?)```/g, (match, code) => {
+        return `<pre class="chat-code"><code>${code.trim()}</code></pre>`;
+    });
+
+    // ✅ Inline Code
+    formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+    // ✅ Bold and Italic
+    formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    formatted = formatted.replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+    // ✅ URLs → clickable links
+    formatted = formatted.replace(
+        /((https?:\/\/[^\s<]+))/g,
+        '<a href="$1" target="_blank" style="color: #3b82f6; text-decoration: underline;">$1</a>'
+    );
+
+    // ✅ Step-by-step (numbered)
+    formatted = formatted.replace(/(\d+[\.\)]\s+)([^\n]+)/g, (match, step, content) => {
+        return `<div class="chat-step"><span class="step-number">${step}</span>${content.trim()}</div>`;
+    });
+
+    // ✅ Bullet points
+    formatted = formatted.replace(/((<li class="bullet-item">.*?<\/li>\s*)+)/gs, (match) => {
+        return `<ul class="chat-list">${match.trim()}</ul>`;
+    });
+
+
+    // ✅ Bold Constitution Articles
+    formatted = formatted.replace(/\b(Article[s]? [0-9A-Z()\-to ]+)\b/g, '<strong>$1</strong>');
+
+    // ✅ Bold Constitution Parts
+    formatted = formatted.replace(/\b(Part [A-ZIXV]+)\b/g, '<strong>$1</strong>');
+
+    // ✅ Bold Amendment Acts (e.g., 73rd Amendment Act)
+    formatted = formatted.replace(/\b(\d{1,3}(st|nd|rd|th) Amendment Act)\b/g, '<strong>$1</strong>');
+
+    // ✅ Bold full Act names (e.g., Kerala Panchayat Raj Act, 1994)
+    formatted = formatted.replace(/\b([A-Z][a-z]+(?: [A-Z][a-z]+)* (?:Act|Amendment Act),? \d{4})\b/g, '<strong>$1</strong>');
+
+    // ✅ Bold Constitution Act names (e.g., The Constitution (73rd Amendment) Act, 1992)
+    formatted = formatted.replace(/\b(The Constitution(?: \(\d{1,3}(?:st|nd|rd|th) Amendment\))? Act,? \d{4})\b/g, '<strong>$1</strong>');
+
+
+    // ✅ Group consecutive <li> into <ul>
+    formatted = formatted.replace(/((<li>.*?<\/li>\s*)+)/gs, (match) => {
+        return `<ul class="chat-list">${match.trim()}</ul>`;
+    });
+
+    // ✅ Headings (like Features:)
+    formatted = formatted.replace(/^([A-Z][^:\n]{3,}):\s*/gm, '<h4 class="chat-heading">$1:</h4>');
+
+    // ✅ Tips, Notes
+    formatted = formatted.replace(/(?:^|\n)(💡|✅|🔍|⚠️)\s*(.*?)(?=\n|$)/g, (match, icon, text) => {
+        return `<div class="chat-note">${icon} ${text.trim()}</div>`;
+    });
+
+    // ✅ Legal text highlighting
+    formatted = formatted.replace(/\b(Article[s]? [0-9A-Z()\-to ]+)\b/g, '<strong>$1</strong>');
+    formatted = formatted.replace(/\b(Part [A-ZIXV]+)\b/g, '<strong>$1</strong>');
+    formatted = formatted.replace(/\b(\d{1,3}(st|nd|rd|th) Amendment Act)\b/g, '<strong>$1</strong>');
+
+    // ✅ Q&A format
+    formatted = formatted.replace(/^([A-Z][^?]{3,}\?)\s+([^\n]+)/gm, (match, question, answer) => {
+        return `<li><strong>${question}</strong> ${answer}</li>`;
+    });
+
+
+    // ✅ Smart detection of unbulleted lists after "such as:", "includes:", etc.
+    formatted = formatted.replace(
+        /([a-z].+?(such as|includes|consists of|cover[s]? aspects like):)\s*\n((?:[^\n]+\n?)+?)(?=\n\s*\n|$)/gi,
+        (match, intro, keyword, block) => {
+            const lines = block.trim().split('\n').filter(line => line.trim().length > 0);
+            if (lines.length === 0) return match;
+            const bullets = lines.map(line => `<li>${line.trim()}</li>`).join('\n');
+            return `<h4 class="chat-heading">${intro.trim()}</h4>\n<ul class="chat-list">\n${bullets}\n</ul>`;
+        }
+    );
+
+
+
+    // ✅ Wrap paragraphs
+    const sections = formatted.split(/\n\s*\n/);
+    formatted = sections.map(section => {
+        section = section.trim();
+        if (
+            section.startsWith('<ul') ||
+            section.startsWith('<pre') ||
+            section.startsWith('<h4') ||
+            section.startsWith('<div') ||
+            section.startsWith('<li') ||
+            section.startsWith('<p') ||
+            section.startsWith('<code')
+
+        ) return section;
+        return `<p class="chat-paragraph">${section}</p>`;
+    }).filter(Boolean).join('\n\n');
+
+    formatted = formatted.replace(/<li class="bullet-item">/g, '<li>');
+
+
+    return formatted;
+    
+}
+
 
     function rateResponse(button, rating) {
         // Change button color to indicate selection
