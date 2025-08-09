@@ -124,196 +124,253 @@
     </div>
 </div>
 
-<style>
-/* Additional responsive styles for chat page */
-@media (max-width: 1024px) {
-    .mobile-sidebar-toggle {
-        display: block !important;
-    }
+<style>/* Enhanced Chat Formatting Styles - Add to your existing styles */
+.formatted-response {
+    line-height: 1.6;
+    color: #374151;
 }
 
-@media (max-width: 768px) {
-    .chat-area {
-        height: calc(100vh - 280px);
-    }
-    
-    .message-content {
-        font-size: 14px;
-        line-height: 1.4;
-    }
-    
-    .language-btn {
-        padding: 4px 8px !important;
-        font-size: 10px !important;
-    }
-    
-    .input-container {
-        gap: 8px;
-    }
-    
-    .chat-input {
-        font-size: 14px;
-    }
-    
-    .assistant-message .profile-icon {
-        width: 32px;
-        height: 32px;
-        font-size: 14px;
-    }
+.chat-paragraph {
+    margin: 12px 0;
+    line-height: 1.6;
 }
 
-@media (max-width: 480px) {
-    .chat-area {
-        height: calc(100vh - 250px);
-    }
-    
-    .chat-header {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    
-    .profile-info h2 {
-        font-size: 14px;
-    }
-    
-    .profile-info p {
-        font-size: 10px;
-    }
-    
-    .web-search-btn {
-        padding: 4px 6px;
-        font-size: 11px;
-    }
-    
-    .language-btn {
-        padding: 3px 6px !important;
-        font-size: 9px !important;
-    }
-    
-    .message-content p {
-        font-size: 13px;
-        line-height: 1.3;
-    }
-    
-    .message-time {
-        font-size: 10px;
-    }
+.chat-heading {
+    color: #1f2937;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 16px 0 8px 0;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 4px;
 }
 
-/* Touch-friendly interactions */
-@media (hover: none) and (pointer: coarse) {
-    .history-item {
-        min-height: 44px;
-        display: flex;
-        align-items: center;
-    }
-    
-    .new-chat-btn {
-        min-height: 44px;
-    }
-    
-    .send-btn {
-        min-width: 44px;
-        min-height: 44px;
-    }
-    
-    .language-btn {
-        min-height: 32px;
-    }
+.chat-list {
+    margin: 12px 0;
+    padding-left: 0;
+    list-style: none;
 }
 
-/* Recording animation */
-@keyframes pulse {
-    0% { opacity: 1; }
-    50% { opacity: 0.5; }
-    100% { opacity: 1; }
-}
-
-.recording {
-    color: #ef4444 !important;
-    animation: pulse 1s infinite;
-}
-
-.sidebar {
-    display: flex;
-    flex-direction: column;
-    height: 100vh;
-}
-
-.chat-history {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-}
-/* Chat Formatting Styles */
-.chat-code {
-    background: #f3f4f6;
-    border: 1px solid #e5e7eb;
-    border-radius: 6px;
-    padding: 12px;
+.chat-bullet {
     margin: 8px 0;
-    font-family: 'Monaco', 'Consolas', monospace;
-    font-size: 13px;
-    overflow-x: auto;
+    padding-left: 20px;
+    position: relative;
+    line-height: 1.5;
+}
+
+.chat-bullet::before {
+    content: "▸";
+    color: #3b82f6;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.chat-steps {
+    margin: 16px 0;
+    background: #f8fafc;
+    border-radius: 8px;
+    padding: 12px;
 }
 
 .chat-step {
     display: flex;
-    gap: 8px;
-    margin: 6px 0;
+    gap: 12px;
+    margin: 8px 0;
     align-items: flex-start;
 }
 
 .step-number {
     color: #3b82f6;
     font-weight: bold;
-    min-width: 20px;
+    min-width: 24px;
+    flex-shrink: 0;
 }
 
-.chat-list {
-    margin: 8px 0;
-    padding-left: 20px;
+/* Enhanced code styling */
+.chat-code {
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 14px;
+    overflow-x: auto;
+    line-height: 1.5;
 }
 
-.chat-list li {
-    margin: 4px 0;
-    line-height: 1.4;
+.chat-code code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
 }
 
-.chat-heading {
-    color: #111827;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 12px 0 6px 0;
-}
-
+/* Enhanced notes */
 .chat-note {
-    background: #f0f9ff;
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
     border: 1px solid #bae6fd;
-    border-radius: 6px;
-    padding: 8px;
-    margin: 6px 0;
-    font-size: 13px;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    font-size: 14px;
     color: #0369a1;
 }
 
-.chat-paragraph {
-    margin: 8px 0;
+/* Q&A sections */
+.chat-qa {
+    background: #f9fafb;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0;
+    border-left: 4px solid #3b82f6;
+}
+
+.chat-qa .question {
+    color: #1e40af;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.chat-qa .answer {
+    color: #374151;
     line-height: 1.5;
 }
-.chat-list {
-  padding-left: 1.2rem;
-  margin-bottom: 1rem;
+
+/* Source reference styling */
+.source-reference {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 12px;
+    padding: 8px;
+    background: #f9fafb;
+    border-radius: 6px;
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
-.chat-bullet {
-  margin-bottom: 0.4rem;
-  list-style: none;
+/* Message actions */
+.message-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
 }
 
-.chat-bullet::before {
-  content: "👉";
-  margin-right: 0.5rem;
+.action-btn {
+    background: none;
+    border: none;
+    color: #6b7280;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    font-size: 14px;
+}
+
+.action-btn:hover {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.action-btn.positive.active {
+    color: #10b981;
+    background: #ecfdf5;
+}
+
+.action-btn.negative.active {
+    color: #ef4444;
+    background: #fef2f2;
+}
+
+.feedback-text {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-left: 8px;
+}
+
+/* User message styling improvements */
+.user-message {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.user-content {
+    background: #3b82f6 !important;
+    color: white !important;
+    max-width: 70%;
+    border-radius: 18px 18px 4px 18px;
+    padding: 12px 16px;
+}
+
+.user-content .message-time {
+    color: #bfdbfe !important;
+}
+
+/* Inline code styling */
+code:not(.chat-code code) {
+    background: #f1f5f9;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-family: 'Fira Code', 'Monaco', 'Consolas', monospace;
+    font-size: 0.9em;
+    color: #1e293b;
+}
+
+/* Legal document highlighting */
+strong[style*="color: #1e40af"] {
+    background: rgba(30, 64, 175, 0.1);
+    padding: 1px 3px;
+    border-radius: 3px;
+}
+
+/* Animation for smooth message appearance */
+.message {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .chat-heading {
+        font-size: 15px;
+    }
+    
+    .chat-paragraph {
+        font-size: 14px;
+        margin: 10px 0;
+    }
+    
+    .chat-bullet {
+        font-size: 14px;
+        padding-left: 16px;
+    }
+    
+    .chat-code {
+        font-size: 13px;
+        padding: 12px;
+    }
+    
+    .user-content {
+        max-width: 85%;
+    }
+    
+    .source-reference {
+        font-size: 11px;
+    }
 }
 </style>
 {% endblock %}
@@ -640,7 +697,6 @@
         sendMessage();
     }
 
-// Replace your existing addMessageToChat function with this updated version
 function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
     const chatArea = document.getElementById('chatArea');
     const messageDiv = document.createElement('div');
@@ -651,8 +707,9 @@ function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
         const formattedMessage = formatChatbotResponse(message);
         
         const sourceRefHtml = sourceRef ? 
-            `<div style="font-size: 11px; color: #9ca3af; margin-top: 8px; font-style: italic;">
-                <i class="fas fa-book"></i> Source: ${sourceRef}
+            `<div class="source-reference">
+                <i class="fas fa-book"></i> 
+                <span>Source: ${sourceRef}</span>
             </div>` : '';
         
         messageDiv.innerHTML = `
@@ -662,24 +719,24 @@ function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
                     <div class="formatted-response">${formattedMessage}</div>
                     ${sourceRefHtml}
                     <div class="message-time">${timestamp || new Date().toLocaleTimeString()}</div>
-                    <div style="margin-top: 12px; display: flex; gap: 8px; align-items: center;">
-                        <button onclick="rateResponse(this, 'positive')" style="background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px;">
+                    <div class="message-actions">
+                        <button onclick="rateResponse(this, 'positive')" class="action-btn positive" title="Helpful">
                             <i class="fas fa-thumbs-up"></i>
                         </button>
-                        <button onclick="rateResponse(this, 'negative')" style="background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px;">
+                        <button onclick="rateResponse(this, 'negative')" class="action-btn negative" title="Not helpful">
                             <i class="fas fa-thumbs-down"></i>
                         </button>
-                        <span style="font-size: 12px; color: #9ca3af; margin-left: 8px;">Was this helpful?</span>
+                        <span class="feedback-text">Was this helpful?</span>
                     </div>
                 </div>
             </div>
         `;
     } else {
         messageDiv.innerHTML = `
-            <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
-                <div class="message-content" style="background: #3b82f6; color: white; max-width: 70%;">
-                    <p>${message}</p>
-                    <div class="message-time" style="color: #bfdbfe;">${new Date().toLocaleTimeString()}</div>
+            <div class="user-message">
+                <div class="message-content user-content">
+                    <p>${escapeHtml(message)}</p>
+                    <div class="message-time">${new Date().toLocaleTimeString()}</div>
                 </div>
             </div>
         `;
@@ -691,162 +748,164 @@ function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
 
 
 
-
 function formatChatbotResponse(text) {
     if (!text) return '';
 
-
     let formatted = text.trim();
-
-
 
     // ✅ Normalize line endings
     formatted = formatted.replace(/\r\n|\r/g, '\n');
 
-    // ✅ Join broken lines that are not paragraph breaks
-    formatted = formatted.replace(/([^\n])\n(?!\n)([^\n])/g, (match, p1, p2) => {
-        if (/[.?!]$/.test(p1)) return match;  // semicolon removed
-        return `${p1} ${p2}`;
-    });
-
-
     // ✅ Fix broken citations like (13 of\n1994)
     formatted = formatted.replace(/\((\d{1,3} of)\s*\n\s*(\d{4})\)/g, '($1 $2)');
 
-    // Convert lines starting with "-" to <li>
-    formatted = formatted.replace(/^\s*-\s+(.*)/gm, '<li>$1</li>');
-
-
-    // ✅ Remove bad markdown asterisks
-    formatted = formatted.replace(/^\s*\*\s*[^\n]*\n?/gm, '');
-    formatted = formatted.replace(/(^|\s)\*($|\s)/g, ' ');
-    formatted = formatted.replace(/\s?\*+\s?/g, ' ');
-
-    // ✅ Code Blocks
+    // ✅ Remove problematic asterisks and markdown artifacts
+    formatted = formatted.replace(/^\s*\*\s+/gm, ''); // Remove leading asterisks
+    formatted = formatted.replace(/\*{2,}/g, '**'); // Normalize multiple asterisks
+    
+    // ✅ Handle code blocks first (preserve them)
+    const codeBlocks = [];
     formatted = formatted.replace(/```([\s\S]*?)```/g, (match, code) => {
-        return `<pre class="chat-code"><code>${code.trim()}</code></pre>`;
+        const placeholder = `CODE_BLOCK_${codeBlocks.length}`;
+        codeBlocks.push(`<pre class="chat-code"><code>${code.trim()}</code></pre>`);
+        return placeholder;
     });
 
-    // ✅ Inline Code
-    formatted = formatted.replace(/`([^`]+)`/g, '<code>$1</code>');
+    // ✅ Handle inline code
+    formatted = formatted.replace(/`([^`]+)`/g, '<code style="background: #f1f5f9; padding: 2px 4px; border-radius: 3px; font-family: monospace;">$1</code>');
 
-    // ✅ Bold and Italic
+    // ✅ Bold and Italic formatting
     formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-    formatted = formatted.replace(/\*(.*?)\*/g, '<em>$1</em>');
+    formatted = formatted.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
+
+    // ✅ Legal document highlighting
+    formatted = formatted.replace(/\b(Article[s]?\s+[0-9A-Z()\-to\s]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+    formatted = formatted.replace(/\b(Part\s+[A-ZIXV]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+    formatted = formatted.replace(/\b(\d{1,3}(?:st|nd|rd|th)\s+Amendment\s+Act)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+    formatted = formatted.replace(/\b(Section\s+\d+[A-Z]?)\b/g, '<strong style="color: #1e40af;">$1</strong>');
 
     // ✅ URLs → clickable links
     formatted = formatted.replace(
-        /((https?:\/\/[^\s<]+))/g,
+        /(https?:\/\/[^\s<]+)/g,
         '<a href="$1" target="_blank" style="color: #3b82f6; text-decoration: underline;">$1</a>'
     );
 
-    // ✅ Step-by-step (numbered)
-    formatted = formatted.replace(/(\d+[\.\)]\s+)([^\n]+)/g, (match, step, content) => {
-        return `<div class="chat-step"><span class="step-number">${step}</span>${content.trim()}</div>`;
+    // ✅ Clean up line breaks and join broken sentences
+    formatted = formatted.replace(/([^\n.!?])\n(?!\n)([^\n])/g, (match, p1, p2) => {
+        // Don't join if it looks like a list item or heading
+        if (/^\s*[-•*]\s/.test(p2) || /^\s*\d+[\.\)]\s/.test(p2) || /^[A-Z][^:]*:/.test(p2)) {
+            return match;
+        }
+        return `${p1} ${p2}`;
     });
 
-    // ✅ Bullet points
-    formatted = formatted.replace(/((<li class="bullet-item">.*?<\/li>\s*)+)/gs, (match) => {
+    // ✅ Convert numbered lists to proper format
+    formatted = formatted.replace(/^(\d+[\.\)]\s+)(.+)/gm, '<div class="chat-step"><span class="step-number">$1</span><span>$2</span></div>');
+
+    // ✅ Convert bullet points (-, •, *) to HTML lists
+    formatted = formatted.replace(/^[\s]*[-•*]\s+(.+)/gm, '<li class="chat-bullet">$1</li>');
+
+    // ✅ Group consecutive list items into <ul> tags
+    formatted = formatted.replace(/((?:<li class="chat-bullet">.*?<\/li>\s*)+)/gs, (match) => {
         return `<ul class="chat-list">${match.trim()}</ul>`;
     });
 
-
-    // ✅ Bold Constitution Articles
-    formatted = formatted.replace(/\b(Article[s]? [0-9A-Z()\-to ]+)\b/g, '<strong>$1</strong>');
-
-    // ✅ Bold Constitution Parts
-    formatted = formatted.replace(/\b(Part [A-ZIXV]+)\b/g, '<strong>$1</strong>');
-
-    // ✅ Bold Amendment Acts (e.g., 73rd Amendment Act)
-    formatted = formatted.replace(/\b(\d{1,3}(st|nd|rd|th) Amendment Act)\b/g, '<strong>$1</strong>');
-
-    // ✅ Bold full Act names (e.g., Kerala Panchayat Raj Act, 1994)
-    formatted = formatted.replace(/\b([A-Z][a-z]+(?: [A-Z][a-z]+)* (?:Act|Amendment Act),? \d{4})\b/g, '<strong>$1</strong>');
-
-    // ✅ Bold Constitution Act names (e.g., The Constitution (73rd Amendment) Act, 1992)
-    formatted = formatted.replace(/\b(The Constitution(?: \(\d{1,3}(?:st|nd|rd|th) Amendment\))? Act,? \d{4})\b/g, '<strong>$1</strong>');
-
-
-    // ✅ Group consecutive <li> into <ul>
-    formatted = formatted.replace(/((<li>.*?<\/li>\s*)+)/gs, (match) => {
-        return `<ul class="chat-list">${match.trim()}</ul>`;
+    // ✅ Group consecutive step items
+    formatted = formatted.replace(/((?:<div class="chat-step">.*?<\/div>\s*)+)/gs, (match) => {
+        return `<div class="chat-steps">${match.trim()}</div>`;
     });
 
-    // ✅ Headings (like Features:)
-    formatted = formatted.replace(/^([A-Z][^:\n]{3,}):\s*/gm, '<h4 class="chat-heading">$1:</h4>');
+    // ✅ Detect and format headings (words followed by colon at start of line)
+    formatted = formatted.replace(/^([A-Z][^:\n]{2,30}):\s*/gm, '<h4 class="chat-heading">$1:</h4>');
 
-    // ✅ Tips, Notes
-    formatted = formatted.replace(/(?:^|\n)(💡|✅|🔍|⚠️)\s*(.*?)(?=\n|$)/g, (match, icon, text) => {
-        return `<div class="chat-note">${icon} ${text.trim()}</div>`;
-    });
-
-    // ✅ Legal text highlighting
-    formatted = formatted.replace(/\b(Article[s]? [0-9A-Z()\-to ]+)\b/g, '<strong>$1</strong>');
-    formatted = formatted.replace(/\b(Part [A-ZIXV]+)\b/g, '<strong>$1</strong>');
-    formatted = formatted.replace(/\b(\d{1,3}(st|nd|rd|th) Amendment Act)\b/g, '<strong>$1</strong>');
-
-    // ✅ Q&A format
-    formatted = formatted.replace(/^([A-Z][^?]{3,}\?)\s+([^\n]+)/gm, (match, question, answer) => {
-        return `<li><strong>${question}</strong> ${answer}</li>`;
-    });
-
-
-    // ✅ Smart detection of unbulleted lists after "such as:", "includes:", etc.
+    // ✅ Smart list detection after keywords
     formatted = formatted.replace(
-        /([a-z].+?(such as|includes|consists of|cover[s]? aspects like):)\s*\n((?:[^\n]+\n?)+?)(?=\n\s*\n|$)/gi,
-        (match, intro, keyword, block) => {
-            const lines = block.trim().split('\n').filter(line => line.trim().length > 0);
-            if (lines.length === 0) return match;
-            const bullets = lines.map(line => `<li>${line.trim()}</li>`).join('\n');
-            return `<h4 class="chat-heading">${intro.trim()}</h4>\n<ul class="chat-list">\n${bullets}\n</ul>`;
+        /([A-Za-z][^:\n]*?(?:such as|includes?|consists? of|covers?|features?|types?|aspects?|examples?)):[\s]*\n((?:(?!\n\s*\n)[^\n]+\n?)+)/gi,
+        (match, intro, listContent) => {
+            const lines = listContent.trim().split('\n').filter(line => line.trim());
+            if (lines.length > 1) {
+                const listItems = lines.map(line => `<li class="chat-bullet">${line.trim()}</li>`).join('\n');
+                return `<h4 class="chat-heading">${intro.trim()}:</h4>\n<ul class="chat-list">\n${listItems}\n</ul>`;
+            }
+            return match;
         }
     );
 
+    // ✅ Format Q&A sections
+    formatted = formatted.replace(/^([A-Z][^?\n]+\?)\s*\n([^\n]+)/gm, 
+        '<div class="chat-qa"><strong class="question">$1</strong><div class="answer">$2</div></div>');
 
+    // ✅ Handle special notes and tips
+    formatted = formatted.replace(/^(Note|Tip|Important|Warning):\s*(.+)/gmi, 
+        '<div class="chat-note"><strong>$1:</strong> $2</div>');
 
-    // ✅ Wrap paragraphs
-    const sections = formatted.split(/\n\s*\n/);
+    // ✅ Split into paragraphs and wrap non-formatted content
+    const sections = formatted.split(/\n\s*\n+/);
     formatted = sections.map(section => {
         section = section.trim();
-        if (
-            section.startsWith('<ul') ||
-            section.startsWith('<pre') ||
-            section.startsWith('<h4') ||
-            section.startsWith('<div') ||
-            section.startsWith('<li') ||
-            section.startsWith('<p') ||
-            section.startsWith('<code')
-
-        ) return section;
+        if (!section) return '';
+        
+        // Skip if already formatted
+        if (section.match(/^<(ul|ol|div|h[1-6]|pre|blockquote)/)) {
+            return section;
+        }
+        
+        // Wrap in paragraph
         return `<p class="chat-paragraph">${section}</p>`;
     }).filter(Boolean).join('\n\n');
 
-    formatted = formatted.replace(/<li class="bullet-item">/g, '<li>');
-
+    // ✅ Restore code blocks
+    codeBlocks.forEach((block, index) => {
+        formatted = formatted.replace(`CODE_BLOCK_${index}`, block);
+    });
 
     return formatted;
-    
 }
 
-
-    function rateResponse(button, rating) {
-        // Change button color to indicate selection
-        const thumbsUp = button.parentElement.querySelector('.fa-thumbs-up').parentElement;
-        const thumbsDown = button.parentElement.querySelector('.fa-thumbs-down').parentElement;
-        
-        thumbsUp.style.color = '#6b7280';
-        thumbsDown.style.color = '#6b7280';
-        
-        if (rating === 'positive') {
-            thumbsUp.style.color = '#10b981';
-        } else {
-            thumbsDown.style.color = '#ef4444';
-        }
-        
-        // TODO: Send feedback to backend for analytics
-        console.log('Feedback:', rating);
+function rateResponse(button, rating) {
+    // Find all action buttons in this message
+    const actionButtons = button.parentElement.querySelectorAll('.action-btn');
+    
+    // Reset all buttons
+    actionButtons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Activate clicked button
+    button.classList.add('active');
+    
+    // Update feedback text
+    const feedbackText = button.parentElement.querySelector('.feedback-text');
+    if (feedbackText) {
+        feedbackText.textContent = rating === 'positive' ? 'Thanks for your feedback!' : 'Thanks, we\'ll improve!';
+        setTimeout(() => {
+            feedbackText.textContent = 'Was this helpful?';
+        }, 3000);
     }
-
+    
+    // TODO: Send feedback to backend for analytics
+    console.log('User feedback:', rating);
+    
+    // Optional: Send to backend
+    fetch('/api/feedback', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ 
+            rating: rating,
+            timestamp: new Date().toISOString()
+        })
+    }).catch(error => {
+        console.log('Feedback logging failed:', error);
+    });
+}
+// Helper function to escape HTML
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
     function startNewChat() {
         const chatArea = document.getElementById('chatArea');
         const welcomeMsg = currentLanguage === 'malayalam' ? 
