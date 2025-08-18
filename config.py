@@ -22,10 +22,11 @@ class Config:
     
     # Sample services data
     SAMPLE_SERVICES = [
-        "What are the Kerala Building Rules for a residential construction?",
         "How can I find information about the Panchayath Raj Act?",
-        "What are the procedures for obtaining a building permit from the municipality?",
         "Can you explain the Municipality Act regarding property taxes?",
-        "What are the zoning regulations for commercial properties in my area?",
-        "What are the functions of a Grama Panchayat as per the Panchayath Raj Act?"
+        "What are the functions of a Grama Panchayat as per the Panchayath Raj Act?",
+        "What are the key duties of a Panchayat Secretary as per the Act?",
+        "What are the functions and responsibilities of a Municipal Council?"
+        
+        
     ]

@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
 {% block content %}
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Sans+Malayalam:wght@400;700&display=swap" rel="stylesheet">
+
 <!-- Sidebar Overlay for Mobile -->
 <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
 
@@ -63,10 +65,6 @@
                     <i class="fas fa-microphone"></i>
                     <span class="desktop-only">Audio Logs</span>
                 </button>
-                <a href="#" class="web-search-btn">
-                    <i class="fas fa-globe"></i>
-                    <span class="desktop-only">Web Search</span>
-                </a>
             </div>
         </div>
 
@@ -125,10 +123,22 @@
 </div>
 
 <style>/* Enhanced Chat Formatting Styles - Add to your existing styles */
+
+
 .formatted-response {
-    line-height: 1.6;
+    font-family: 'Noto Sans', 'Noto Sans Malayalam', sans-serif;
+    line-height: 1.8; /* more space for Malayalam letters */
     color: #374151;
 }
+
+/* Optional: Malayalam-specific fine-tuning */
+:lang(ml) {
+    font-family: 'Noto Sans Malayalam', sans-serif;
+    font-size: 1.05em; /* slightly bigger for better readability */
+    line-height: 1.9;
+}
+
+
 
 .chat-paragraph {
     margin: 12px 0;
@@ -747,7 +757,6 @@ function addMessageToChat(message, sender, timestamp = null, sourceRef = null) {
 }
 
 
-
 function formatChatbotResponse(text) {
     if (!text) return '';
 
@@ -756,6 +765,9 @@ function formatChatbotResponse(text) {
     // ✅ Normalize line endings
     formatted = formatted.replace(/\r\n|\r/g, '\n');
 
+    // ✅ Detect if text is primarily Malayalam
+    const isMalayalam = /[\u0d00-\u0d7f]/.test(formatted);
+    
     // ✅ Fix broken citations like (13 of\n1994)
     formatted = formatted.replace(/\((\d{1,3} of)\s*\n\s*(\d{4})\)/g, '($1 $2)');
 
@@ -778,11 +790,20 @@ function formatChatbotResponse(text) {
     formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
     formatted = formatted.replace(/(?<!\*)\*([^*\n]+)\*(?!\*)/g, '<em>$1</em>');
 
-    // ✅ Legal document highlighting
-    formatted = formatted.replace(/\b(Article[s]?\s+[0-9A-Z()\-to\s]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
-    formatted = formatted.replace(/\b(Part\s+[A-ZIXV]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
-    formatted = formatted.replace(/\b(\d{1,3}(?:st|nd|rd|th)\s+Amendment\s+Act)\b/g, '<strong style="color: #1e40af;">$1</strong>');
-    formatted = formatted.replace(/\b(Section\s+\d+[A-Z]?)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+    // ✅ Legal document highlighting - Enhanced for Malayalam
+    if (isMalayalam) {
+        // Malayalam legal terms
+        formatted = formatted.replace(/\b(ആർട്ടിക്കിൾ[കൾ]?\s+[0-9A-Z()\-വരെ\s]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+        formatted = formatted.replace(/\b(ഭാഗം\s+[A-ZIXV]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+        formatted = formatted.replace(/\b(സെക്ഷൻ\s+\d+[A-Z]?)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+        formatted = formatted.replace(/\b(\d{1,3}(?:ാം|ാമത്തെ)?\s*ഭേദഗതി\s*ആക്ട്)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+    } else {
+        // English legal terms
+        formatted = formatted.replace(/\b(Article[s]?\s+[0-9A-Z()\-to\s]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+        formatted = formatted.replace(/\b(Part\s+[A-ZIXV]+)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+        formatted = formatted.replace(/\b(\d{1,3}(?:st|nd|rd|th)\s+Amendment\s+Act)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+        formatted = formatted.replace(/\b(Section\s+\d+[A-Z]?)\b/g, '<strong style="color: #1e40af;">$1</strong>');
+    }
 
     // ✅ URLs → clickable links
     formatted = formatted.replace(
@@ -790,21 +811,24 @@ function formatChatbotResponse(text) {
         '<a href="$1" target="_blank" style="color: #3b82f6; text-decoration: underline;">$1</a>'
     );
 
-    // ✅ Clean up line breaks and join broken sentences
-    formatted = formatted.replace(/([^\n.!?])\n(?!\n)([^\n])/g, (match, p1, p2) => {
+    // ✅ Clean up line breaks and join broken sentences - Enhanced for Malayalam
+    formatted = formatted.replace(/([^\n.!?।॥])\n(?!\n)([^\n])/g, (match, p1, p2) => {
         // Don't join if it looks like a list item or heading
-        if (/^\s*[-•*]\s/.test(p2) || /^\s*\d+[\.\)]\s/.test(p2) || /^[A-Z][^:]*:/.test(p2)) {
+        if (/^\s*[-•*]\s/.test(p2) || /^\s*\d+[\.\)]\s/.test(p2) || 
+            /^\s*[൦-൯]+[\.\)]\s/.test(p2) || // Malayalam numerals
+            /^[A-Za-z\u0d00-\u0d7f][^:]*:/.test(p2)) { // English or Malayalam headings
             return match;
         }
         return `${p1} ${p2}`;
     });
 
-    // ✅ Convert numbered lists to proper format
+    // ✅ Convert numbered lists to proper format - Enhanced for Malayalam
     formatted = formatted.replace(/^(\d+[\.\)]\s+)(.+)/gm, '<div class="chat-step"><span class="step-number">$1</span><span>$2</span></div>');
+    formatted = formatted.replace(/^([൦-൯]+[\.\)]\s+)(.+)/gm, '<div class="chat-step"><span class="step-number">$1</span><span>$2</span></div>');
 
     // ✅ Convert bullet points (-, •, *) to HTML lists
-    formatted = formatted.replace(/^[\s]*[-•*]\s+(.+)/gm, '<li class="chat-bullet">$1</li>');
-
+    formatted = formatted.replace(/^[\s]*[-•*‣∙–—]\s+(.+)/gm, '<li class="chat-bullet">$1</li>');
+    
     // ✅ Group consecutive list items into <ul> tags
     formatted = formatted.replace(/((?:<li class="chat-bullet">.*?<\/li>\s*)+)/gs, (match) => {
         return `<ul class="chat-list">${match.trim()}</ul>`;
@@ -815,29 +839,59 @@ function formatChatbotResponse(text) {
         return `<div class="chat-steps">${match.trim()}</div>`;
     });
 
-    // ✅ Detect and format headings (words followed by colon at start of line)
-    formatted = formatted.replace(/^([A-Z][^:\n]{2,30}):\s*/gm, '<h4 class="chat-heading">$1:</h4>');
+    // ✅ Detect and format headings - Enhanced for Malayalam
+    if (isMalayalam) {
+        // Malayalam headings pattern
+        formatted = formatted.replace(/^([^\n:]{3,50}):\s*/gm, '<h4 class="chat-heading">$1:</h4>');
+    } else {
+        // English headings pattern
+        formatted = formatted.replace(/^([A-Z][^:\n]{2,30}):\s*/gm, '<h4 class="chat-heading">$1:</h4>');
+    }
 
-    // ✅ Smart list detection after keywords
-    formatted = formatted.replace(
-        /([A-Za-z][^:\n]*?(?:such as|includes?|consists? of|covers?|features?|types?|aspects?|examples?)):[\s]*\n((?:(?!\n\s*\n)[^\n]+\n?)+)/gi,
-        (match, intro, listContent) => {
-            const lines = listContent.trim().split('\n').filter(line => line.trim());
-            if (lines.length > 1) {
-                const listItems = lines.map(line => `<li class="chat-bullet">${line.trim()}</li>`).join('\n');
-                return `<h4 class="chat-heading">${intro.trim()}:</h4>\n<ul class="chat-list">\n${listItems}\n</ul>`;
+    // ✅ Smart list detection after keywords - Enhanced for Malayalam
+    if (isMalayalam) {
+        formatted = formatted.replace(
+            /([^\n:]*?(?:ഉദാഹരണങ്ങൾ|ഉൾപ്പെടുന്നത്|അടങ്ങുന്നത്|വിഭാഗങ്ങൾ|സവിശേഷതകൾ|ഉൾപ്പെടുത്തിയിട്ടുണ്ട്)):[\s]*\n((?:(?!\n\s*\n)[^\n]+\n?)+)/gi,
+            (match, intro, listContent) => {
+                const lines = listContent.trim().split('\n').filter(line => line.trim());
+                if (lines.length > 1) {
+                    const listItems = lines.map(line => `<li class="chat-bullet">${line.trim()}</li>`).join('\n');
+                    return `<h4 class="chat-heading">${intro.trim()}:</h4>\n<ul class="chat-list">\n${listItems}\n</ul>`;
+                }
+                return match;
             }
-            return match;
-        }
-    );
+        );
+    } else {
+        formatted = formatted.replace(
+            /([A-Za-z][^:\n]*?(?:such as|includes?|consists? of|covers?|features?|types?|aspects?|examples?)):[\s]*\n((?:(?!\n\s*\n)[^\n]+\n?)+)/gi,
+            (match, intro, listContent) => {
+                const lines = listContent.trim().split('\n').filter(line => line.trim());
+                if (lines.length > 1) {
+                    const listItems = lines.map(line => `<li class="chat-bullet">${line.trim()}</li>`).join('\n');
+                    return `<h4 class="chat-heading">${intro.trim()}:</h4>\n<ul class="chat-list">\n${listItems}\n</ul>`;
+                }
+                return match;
+            }
+        );
+    }
 
-    // ✅ Format Q&A sections
-    formatted = formatted.replace(/^([A-Z][^?\n]+\?)\s*\n([^\n]+)/gm, 
-        '<div class="chat-qa"><strong class="question">$1</strong><div class="answer">$2</div></div>');
+    // ✅ Format Q&A sections - Enhanced for Malayalam
+    if (isMalayalam) {
+        formatted = formatted.replace(/^([^\n?]+\?)\s*\n([^\n]+)/gm, 
+            '<div class="chat-qa"><strong class="question">$1</strong><div class="answer">$2</div></div>');
+    } else {
+        formatted = formatted.replace(/^([A-Z][^?\n]+\?)\s*\n([^\n]+)/gm, 
+            '<div class="chat-qa"><strong class="question">$1</strong><div class="answer">$2</div></div>');
+    }
 
-    // ✅ Handle special notes and tips
-    formatted = formatted.replace(/^(Note|Tip|Important|Warning):\s*(.+)/gmi, 
-        '<div class="chat-note"><strong>$1:</strong> $2</div>');
+    // ✅ Handle special notes and tips - Enhanced for Malayalam
+    if (isMalayalam) {
+        formatted = formatted.replace(/^(കുറിപ്പ്|ടിപ്പ്|പ്രധാനപ്പെട്ടത്|മുന്നറിയിപ്പ്):\s*(.+)/gmi, 
+            '<div class="chat-note"><strong>$1:</strong> $2</div>');
+    } else {
+        formatted = formatted.replace(/^(Note|Tip|Important|Warning):\s*(.+)/gmi, 
+            '<div class="chat-note"><strong>$1:</strong> $2</div>');
+    }
 
     // ✅ Split into paragraphs and wrap non-formatted content
     const sections = formatted.split(/\n\s*\n+/);
@@ -850,8 +904,9 @@ function formatChatbotResponse(text) {
             return section;
         }
         
-        // Wrap in paragraph
-        return `<p class="chat-paragraph">${section}</p>`;
+        // Wrap in paragraph with language attribute
+        const langAttr = isMalayalam ? ' lang="ml"' : '';
+        return `<p class="chat-paragraph"${langAttr}>${section}</p>`;
     }).filter(Boolean).join('\n\n');
 
     // ✅ Restore code blocks
@@ -861,6 +916,8 @@ function formatChatbotResponse(text) {
 
     return formatted;
 }
+
+
 
 function rateResponse(button, rating) {
     // Find all action buttons in this message

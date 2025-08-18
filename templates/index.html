@@ -2,6 +2,7 @@
 {% block extra_css %}
 <!-- Link to the external CSS file -->
 <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+
 {% endblock %}
 {% block content %}
 <div class="home-container">
@@ -19,7 +20,7 @@
         </p>
         
         <div class="hero-buttons">
-            <a href="/chat" class="btn-primary" id="getStartedBtn">
+            <a href="/login" class="btn-primary" id="getStartedBtn">
                 <i class="fas fa-comment-dots"></i>
                 <span>Get Started</span>
                 <i class="fas fa-arrow-right"></i>

@@ -5,9 +5,59 @@ from utils import (require_login, allowed_file, generate_secure_filename,
                    translate_malayalam_to_english,translate_english_to_malayalam)
 from RAG_engine import ask_kerala_panchayat
 from models import SessionModel, ChatModel, AudioModel
+import re
 from database import check_db_connection
 
 api_bp = Blueprint('api', __name__)
+
+# New helper function to apply formatting after translation
+
+
+def _apply_malayalam_formatting(english_response):
+    """
+    Parses a formatted English response and ensures all steps are
+    formatted as a consistent numbered list in Malayalam without bolding.
+    """
+    malayalam_response_lines = []
+    lines = english_response.split('\n')
+
+    for line in lines:
+        line = line.strip()
+        if not line:
+            malayalam_response_lines.append("")
+            continue
+
+        # Check for bolded step headings like **Step 1: Get an application**
+        bold_step_match = re.search(r'^\*\*([Ss]tep)\s*(\d+):(.*)\*\*', line)
+        if bold_step_match:
+            number = bold_step_match.group(2)
+            text_to_translate = bold_step_match.group(3).strip()
+            translated_text = translate_english_to_malayalam(text_to_translate)
+            malayalam_response_lines.append(f"{number}. {translated_text}")
+            continue
+
+        # Check for non-bolded numbered lists like 1. Get an application
+        numbered_match = re.search(r'^(\d+)\.\s*(.*)', line)
+        if numbered_match:
+            number = numbered_match.group(1)
+            text_to_translate = numbered_match.group(2).strip()
+            translated_text = translate_english_to_malayalam(text_to_translate)
+            malayalam_response_lines.append(f"{number}. {translated_text}")
+            continue
+
+        # Check for bullet points
+        bullet_match = re.search(r'^-+\s*(.*)', line)
+        if bullet_match:
+            text_to_translate = bullet_match.group(1).strip()
+            translated_text = translate_english_to_malayalam(text_to_translate)
+            malayalam_response_lines.append(f"- {translated_text}")
+            continue
+
+        # If no specific formatting is found, just translate the line.
+        translated_line = translate_english_to_malayalam(line)
+        malayalam_response_lines.append(translated_line)
+
+    return "\n".join(malayalam_response_lines)
 
 @api_bp.route('/chat', methods=['POST'])
 @require_login
@@ -48,14 +98,13 @@ def chat_api():
 
     print(f"\n\n[CHAT API] Response from RAG engine: {get_response_message['answer']}\n\n")
 
+    # The key change is here: Apply formatting after translation
     if language == 'malayalam':
-        response_message = translate_english_to_malayalam(get_response_message['answer'])
-        if response_message is None:
-            return jsonify({'error': 'Translation failed. Please try again.'}), 500
+        response_message = _apply_malayalam_formatting(get_response_message['answer'])
     else:
         response_message = get_response_message['answer']
 
-    print(f"\n\n[CHAT API] Response message: {response_message}\n\n")
+    print(f"\n\n[CHAT API] Final response message: {response_message}\n\n")
 
     response = {
         'message': response_message,
@@ -73,6 +122,7 @@ def chat_api():
 @require_login
 def upload_audio():
     """API endpoint for uploading audio (base64 or file) and transcription"""
+    # ... rest of the function remains the same
     session_id = session.get('session_id')
     user_id = session.get('user_id')
     

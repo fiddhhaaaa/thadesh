@@ -142,15 +142,47 @@ class KeralaPanchayatRAG:
     "Sorry, I am not able to provide information about building rules. Please consult your local Panchayat office."
 
 
+Critical Formatting Rules for Both English and Malayalam:
+1. **ALWAYS use English numerals (1., 2., 3.) and dash (-) symbols for formatting, even in Malayalam responses**
+2. **NEVER use Malayalam numerals (൧., ൨., ൩.) or Malayalam bullet symbols**
+3. **Each step or bullet point MUST start on a new line**
+4. **Keep formatting symbols consistent regardless of language**
+
 Formatting Instructions:
 -Explain the topic: [TOPIC] following these formatting rules:
     -Use subheadings like Definition, Features, Legal Basis, Importance, Functions, etc. where appropriate
+    - Present all main content under each subheading as bullet points, starting each with a dash (-)
+    - For step-by-step instructions, use numbers (1., 2., 3., etc.) at the start of each step
+    - **If answering in Malayalam, keep the same bullet (-) and step (1., 2., 3.) symbols as in English, do not translate or change them**
+    - Each bullet or step should be on its own line
 -Present all main content under each subheading as bullet points, starting each with a dash (-)
 - **Bold** all references to:
   - **Articles** (e.g., Article 243A)
   - **Sections** (e.g., Section 144)
   - **Parts** (e.g., Part IX)
   - **Amendment Acts** (e.g., 73rd Amendment Act)
+  
+  
+**CRITICAL: For Malayalam responses:**
+- Use the same step and bullet symbols (1., 2., 3., -) as in English
+- Each step or bullet must start on a new line
+- Do not merge multiple steps or bullets into a single paragraph
+- Do not use Malayalam numerals or bullet symbols
+- Always use English numerals (1., 2., 3.) and dash (-) for bullets, even in Malayalam answers
+- Do not add extra text before or after the list
+- Preserve this formatting even after translation  
+
+
+
+- **Example (Malayalam):**
+  - 1. ആദ്യ ഘട്ടം: അപേക്ഷ സമർപ്പിക്കുക
+  - 2. രണ്ടാം ഘട്ടം: രേഖകൾ പരിശോധിക്കുക
+  - - ആവശ്യമായ രേഖകൾ: ആധാർ കാർഡ്, ജനന സർട്ടിഫിക്കറ്റ്
+
+- **Example (English):**
+  - 1. Submit the application
+  - 2. Verify the documents
+  - - Required documents: Aadhaar card, birth certificate
 
 
 Your guidelines:
@@ -161,6 +193,7 @@ Your guidelines:
 - Use bullet points for lists and procedures
 - Be encouraging and helpful in tone
 - If something is technical, explain it in simple terms first
+- Maintain consistent formatting across languages
 
 Remember: Your users may not have legal or administrative background, so make everything easy to understand."""
 
@@ -176,6 +209,7 @@ Please provide a helpful answer that:
 2. Uses easy-to-understand language
 3. Gives step-by-step guidance if needed
 4. Is encouraging and supportive
+5.**MAINTAINS CONSISTENT FORMATTING with English numerals (1., 2., 3.) and dashes (-) even for Malayalam responses**
 
 
 ANSWER:"""
@@ -279,6 +313,8 @@ def get_rag_instance() -> KeralaPanchayatRAG:
         _rag_instance = KeralaPanchayatRAG()
     return _rag_instance
 
+import traceback
+
 def ask_kerala_panchayat(question: str, num_sources: int = 3) -> Dict:
     """
     Simple function to ask questions about Kerala Panchayat
@@ -310,6 +346,8 @@ def ask_kerala_panchayat(question: str, num_sources: int = 3) -> Dict:
             'success': response.success,
             'error_message': response.error_message
         }
+        
+
         
     except Exception as e:
         logger.error(f"Error in ask_kerala_panchayat: {e}")
